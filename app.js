@@ -512,9 +512,9 @@ themeList.addEventListener('click', (e) => {
   if (b) applyTheme(b.dataset.themeId);
 });
 
-/* taille du texte : m = normale, l = grande, xl = très grande */
+/* taille du texte : m = normale, l = grande, xl = très grande, xxl = maximale */
 
-const FS = ['m', 'l', 'xl'];
+const FS = ['m', 'l', 'xl', 'xxl'];
 
 function applyFs(id, save = true) {
   const v = FS.includes(id) ? id : 'm';

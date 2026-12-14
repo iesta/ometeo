@@ -39,14 +39,17 @@
 
 [data-fs="l"]{ --fs: 1.14; }
 [data-fs="xl"]{ --fs: 1.30; }
+[data-fs="xxl"]{ --fs: 1.50; }
 
-/* en très grand, la ligne d'état passe sur deux lignes plutôt que de casser n'importe où */
-[data-fs="xl"] .cond{
+/* en grand, la ligne d'état passe sur deux lignes plutôt que de casser n'importe où */
+[data-fs="xl"] .cond,
+[data-fs="xxl"] .cond{
   flex-direction:column;
   align-items:flex-start;
   gap:2px;
 }
-[data-fs="xl"] .cond .sep{ display:none; }
+[data-fs="xl"] .cond .sep,
+[data-fs="xxl"] .cond .sep{ display:none; }
 
 [data-theme="lumon"]{
   --bg:#16242D; --fg:#D6E2EE; --fg-2:#A9C3D6; --dim:#6E8A9E; --faint:#3B5468;
@@ -1093,6 +1096,7 @@ main::-webkit-scrollbar{ display:none; }
 .seg .a1{ font-size:11px; }
 .seg .a2{ font-size:15px; }
 .seg .a3{ font-size:19px; }
+.seg .a4{ font-size:23px; }
 
 .sheet-note{
   flex:none;

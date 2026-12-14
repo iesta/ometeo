@@ -53,7 +53,7 @@
       }
     }
     var f = JSON.parse(localStorage.getItem('ometeo.fs') || 'null');
-    if (f === 'm' || f === 'l' || f === 'xl') document.documentElement.dataset.fs = f;
+    if (f === 'm' || f === 'l' || f === 'xl' || f === 'xxl') document.documentElement.dataset.fs = f;
   }catch(e){}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -162,6 +162,7 @@
         <button type="button" data-fs-id="m" aria-label="Taille normale"><span class="a1">A</span></button>
         <button type="button" data-fs-id="l" aria-label="Grande taille"><span class="a2">A</span></button>
         <button type="button" data-fs-id="xl" aria-label="Très grande taille"><span class="a3">A</span></button>
+        <button type="button" data-fs-id="xxl" aria-label="Taille maximale"><span class="a4">A</span></button>
       </div>
     </div>
     <p class="sheet-note">Palettes Omarchy · mémorisé sur cet appareil</p>

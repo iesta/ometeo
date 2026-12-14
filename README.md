@@ -6,7 +6,7 @@ Météo minimale, mobile vertical — six thèmes repris d'Omarchy.
 - données [Open-Meteo](https://open-meteo.com) (aucune clé, CORS ouvert)
 - géolocalisation au premier lancement, sinon recherche de ville
 - les 20 derniers lieux choisis restent en mémoire locale (feuille de recherche)
-- taille du texte réglable en trois crans (normale, grande, très grande)
+- taille du texte réglable en quatre crans (normale, grande, très grande, maximale)
 - dernière météo en cache local + service worker → l'app s'ouvre hors ligne
 - PWA installable : manifeste, icônes maskables, métadonnées Open Graph
 - écran d'ouverture dans la palette du thème (fond posé avant le CSS, pas de flash blanc)
