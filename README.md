@@ -1,12 +1,17 @@
 # ometeo
 
-Météo minimale, mobile vertical — six thèmes repris d'Omarchy.
+Météo minimale, mobile vertical — neuf palettes, dont six reprises d'Omarchy.
 
-- zéro dépendance, trois fichiers (`index.html`, `styles.css`, `app.js`)
-- données [Open-Meteo](https://open-meteo.com) (aucune clé, CORS ouvert)
+- zéro dépendance, trois fichiers de code (`index.html`, `styles.css`, `app.js`),
+  plus le manifeste et le service worker
+- données [Open-Meteo](https://open-meteo.com) (aucune clé, CORS ouvert) :
+  maintenant, 24 h, 7 jours, et détails (ressenti, vent et rafales, humidité,
+  pression, visibilité, nuages, UV, lever et coucher du soleil)
 - géolocalisation au premier lancement, sinon recherche de ville
 - les 20 derniers lieux choisis restent en mémoire locale (feuille de recherche)
+- bascule °C/°F mémorisée
 - taille du texte réglable en quatre crans (normale, grande, très grande, maximale)
+- rafraîchissement automatique toutes les 10 min et au retour sur l'onglet
 - dernière météo en cache local + service worker → l'app s'ouvre hors ligne
 - PWA installable : manifeste, icônes maskables, métadonnées Open Graph
 - écran d'ouverture dans la palette du thème (fond posé avant le CSS, pas de flash blanc)
@@ -38,11 +43,12 @@ texte). Les deux choix sont gardés dans `localStorage` (`ometeo.theme`,
 | `paper` | Paper | crème et terracotta |
 | `mint` | Mint | blanc verdâtre |
 
-> Dawn reprend le thème clair `omalaunch-dawn` d'Omarchy ; Paper et Mint sont
-> deux déclinaisons maison dans le même esprit. Les thèmes clairs passent en
-> `color-scheme: light` et se donnent un `--page` plus soutenu pour le cadre.
+> Six palettes reprennent des thèmes Omarchy, Dawn porte `omalaunch-dawn`, Paper
+> et Mint sont deux déclinaisons maison dans le même esprit. Les thèmes clairs
+> passent en `color-scheme: light` et se donnent un `--page` plus soutenu pour
+> le cadre.
 
-Chaque thème ne définit que onze couleurs ; le reste (filets, halos, fonds,
+Chaque thème ne définit que neuf couleurs ; le reste (filets, halos, fonds,
 transparences) est dérivé en `color-mix()`. Pour en ajouter un :
 
 1. copier un bloc `[data-theme="…"]` dans `styles.css` avec les couleurs du
@@ -54,6 +60,10 @@ transparences) est dérivé en `color-mix()`. Pour en ajouter un :
 JetBrains Mono (repli Agave Nerd Font Mono, la mono du terminal) et
 Space Grotesk pour le grand chiffre. Le visuel de partage `og.png` est rendu
 depuis `tools/og.html`.
+
+La taille du texte a quatre crans, `m`, `l`, `xl` et `xxl`, qui posent le
+facteur `--fs` à 1, 1,14, 1,30 et 1,50 : toutes les tailles de `styles.css`
+sont exprimées en `calc(… * var(--fs))`. Le choix est gardé dans `ometeo.fs`.
 
 ## Hébergement local
 
@@ -67,8 +77,12 @@ Le dossier est servi tel quel, sans build, par un service systemd utilisateur
 
 ```sh
 systemctl --user status ometeo     # état
-systemctl --user restart ometeo    # après une modif (les fichiers sont servis en direct)
+systemctl --user restart ometeo    # si le service ou le port change
 ```
+
+Les fichiers sont relus à chaque requête : une modification se voit au
+rechargement. Côté PWA déjà installée, il faut en plus bumper `V` dans `sw.js`
+(`ometeo-vN`) pour que le service worker remplace son cache.
 
 La géolocalisation exige HTTPS hors `localhost`. Deux façons d'en avoir sans
 rien déployer ailleurs :
